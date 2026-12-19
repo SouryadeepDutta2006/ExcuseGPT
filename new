@@ -1,0 +1,1048 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExcuseGPT | The Excuse Department</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #090b10;
+  --panel: #12151d;
+  --panel2: #191d28;
+  --border: #292e3b;
+  --text: #f4f4f5;
+  --muted: #9299aa;
+  --yellow: #facc15;
+  --red: #f04444;
+  --green: #54d68b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+button, input, select { font: inherit; }
+
+button { cursor: pointer; }
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 17px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--yellow); }
+
+.status {
+  font: 11px 'Space Mono', monospace;
+  color: var(--green);
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: 35px auto 70px;
+}
+
+.hero { text-align: center; margin-bottom: 32px; }
+
+.stamp {
+  display: inline-block;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 6px 12px;
+  transform: rotate(-3deg);
+  font: 11px 'Space Mono', monospace;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1;
+  margin: 8px 0 13px;
+  letter-spacing: -3px;
+}
+
+h1 span { color: var(--yellow); }
+
+.hero p { color: var(--muted); }
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.tab, .btn {
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tab.active, .btn.primary {
+  background: var(--yellow);
+  color: #111;
+  border-color: var(--yellow);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 18px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+select, input[type=text] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel2);
+  color: var(--text);
+  outline: none;
+}
+
+select:focus, input:focus { border-color: var(--yellow); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.field { margin-bottom: 18px; }
+
+.full { grid-column: 1 / -1; }
+
+.intensity {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.intensity button {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--muted);
+  border-radius: 7px;
+}
+
+.intensity button.active {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.generate {
+  width: 100%;
+  margin-top: 5px;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--yellow);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.generate:hover { filter: brightness(1.12); }
+
+.result {
+  display: none;
+  margin-top: 20px;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.approved {
+  color: var(--green);
+  font: 11px 'Space Mono', monospace;
+}
+
+.result h2 { font-size: 25px; margin: 16px 0 10px; }
+
+.excuse {
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 17px;
+  border-left: 3px solid var(--yellow);
+  background: var(--panel2);
+  border-radius: 5px;
+}
+
+.result-meme {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.result-meme img {
+  display: block;
+  max-width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  margin: 12px auto;
+  border-radius: 10px;
+}
+
+.meme-caption {
+  color: var(--yellow);
+  font: 11px 'Space Mono', monospace;
+}
+
+.result-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.result-actions button { flex: 1; }
+
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 15px;
+}
+
+.meme-card {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.meme-card img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  background: #08090d;
+  display: block;
+}
+
+.meme-info { padding: 11px; }
+
+.meme-info strong { font-size: 13px; }
+
+.meme-info small {
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+}
+
+.delete {
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 5px;
+  padding: 6px 9px;
+  margin-top: 10px;
+}
+
+.upload-zone {
+  border: 2px dashed #41485a;
+  padding: 30px 15px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--panel2);
+}
+
+.upload-zone:hover { border-color: var(--yellow); }
+
+.upload-zone input { display: none; }
+
+.upload-icon { font-size: 35px; }
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.preview img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  background: #000;
+  border-radius: 7px;
+}
+
+.muted { color: var(--muted); font-size: 12px; }
+
+.notice {
+  background: #24200e;
+  color: var(--yellow);
+  border: 1px solid #574718;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 35px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.hidden { display: none !important; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  header { padding: 15px 5%; }
+  .container { width: 92%; margin-top: 25px; }
+  .panel { padding: 17px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .excuse { font-size: 18px; }
+  h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Excuse<span>GPT.</span></div>
+  <div class="status">● EXCUSE DEPARTMENT ONLINE</div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="stamp">OFFICIALLY UNOFFICIAL</div>
+    <h1>MASTER THE ART OF<br><span>EXCUSES.</span></h1>
+    <p>Truth is optional. Creativity is mandatory.</p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="generator">⚡ Generator</button>
+    <button class="tab" data-tab="vault">🖼 Meme Vault</button>
+  </nav>
+
+  <!-- GENERATOR -->
+
+  <section id="generator">
+
+    <div class="panel">
+      <h2 class="section-title">01 / Your Situation</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>WHAT HAPPENED?</label>
+          <select id="situation">
+            <option value="college">Didn't attend college</option>
+            <option value="study">Didn't study</option>
+            <option value="homework">Homework not completed</option>
+            <option value="late">Arrived late</option>
+            <option value="exam">Exam disaster</option>
+            <option value="friends">Cancelled plans</option>
+            <option value="relationship">Relationship problems</option>
+            <option value="office">Missed office work</option>
+            <option value="reply">Didn't reply to message</option>
+            <option value="chores">Didn't complete chores</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>WHO ARE YOU CONVINCING?</label>
+          <select id="audience">
+            <option value="teacher">Teacher / Professor</option>
+            <option value="parents">Parents</option>
+            <option value="friend">Friend</option>
+            <option value="partner">Partner</option>
+            <option value="boss">Boss</option>
+            <option value="anyone">Anyone</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>EXCUSE INTENSITY</label>
+          <div class="intensity">
+            <button class="active" data-level="normal">Normal</button>
+            <button data-level="dramatic">Dramatic</button>
+            <button data-level="absurd">Absurd 😂</button>
+            <button data-level="insane">INSANE 💀</button>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>LANGUAGE</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="bn">Banglish</option>
+            <option value="hi">Hinglish</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="generate" id="generate">⚡ GENERATE MY EXCUSE</button>
+    </div>
+
+    <div class="panel result" id="result">
+      <div class="result-top">
+        <span class="approved">✓ EXCUSE APPROVED BY NOBODY</span>
+        <span class="muted" id="meme-match-status"></span>
+      </div>
+
+      <h2 id="excuse-title">The Cosmic Interruption</h2>
+
+      <div class="excuse" id="excuse-text"></div>
+
+      <div class="result-meme" id="result-meme">
+        <div class="meme-caption">YOUR OFFICIAL REACTION MEME</div>
+        <img id="meme-image" alt="Matched reaction meme">
+        <div class="muted" id="meme-name"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn primary" id="copy">📋 Copy Excuse</button>
+        <button class="btn" id="worse">💀 Make It Worse</button>
+        <button class="btn" id="another">🔄 Another Meme</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MEME VAULT -->
+
+  <section id="vault" class="hidden">
+
+    <div class="panel">
+      <h2 class="section-title">02 / The Meme Vault</h2>
+
+      <div class="notice">
+        Upload your favourite Indian memes. Give each meme a category so
+        ExcuseGPT can select it for the right situation.
+      </div>
+
+      <div class="field">
+        <label>MEME NAME (OPTIONAL)</label>
+        <input type="text" id="meme-name-input"
+          placeholder="Example: Samajh Nahi Aaya">
+      </div>
+
+      <div class="field">
+        <label>MEME CATEGORY</label>
+        <select id="meme-category">
+          <option value="college">College / Attendance</option>
+          <option value="study">Studies / Exams</option>
+          <option value="homework">Homework / Assignments</option>
+          <option value="late">Late / Excuses</option>
+          <option value="friends">Friends</option>
+          <option value="relationship">Relationship</option>
+          <option value="office">Office</option>
+          <option value="reply">Messages / Ignoring</option>
+          <option value="chores">Family / Chores</option>
+          <option value="general">Universal / Any situation</option>
+        </select>
+      </div>
+
+      <label class="upload-zone" for="meme-files">
+        <div class="upload-icon">📂</div>
+        <strong>CLICK TO UPLOAD MEMES</strong>
+        <p class="muted">JPG, PNG, WEBP and GIF supported</p>
+        <input type="file" id="meme-files"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          multiple>
+      </label>
+
+      <div class="preview" id="preview"></div>
+
+      <button class="generate" id="save-memes" style="margin-top:18px">
+        + ADD TO MEME VAULT
+      </button>
+      <p class="muted" id="upload-status"></p>
+    </div>
+
+    <div class="panel">
+      <div class="result-top">
+        <h2 class="section-title">YOUR COLLECTION</h2>
+        <span class="muted" id="meme-count">0 memes</span>
+      </div>
+      <div class="meme-grid" id="meme-grid">
+        <div class="empty">Your meme vault is empty. Upload some chaos!</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  EXCUSEGPT © THE EXCUSE DEPARTMENT · NO EXCUSE IS TOO RIDICULOUS
+</footer>
+
+<script>
+/* ---------------- DATABASE ---------------- */
+
+const DB_NAME = "ExcuseGPT_MemeVault";
+let db;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, 1);
+
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains("memes")) {
+        database.createObjectStore("memes", {
+          keyPath: "id",
+          autoIncrement: true
+        });
+      }
+    };
+
+    request.onsuccess = () => {
+      db = request.result;
+      resolve(db);
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function getAllMemes() {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("memes", "readonly")
+      .objectStore("memes").getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function addMeme(meme) {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("memes", "readwrite")
+      .objectStore("memes").add(meme);
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function removeMeme(id) {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("memes", "readwrite")
+      .objectStore("memes").delete(id);
+
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/* ---------------- MEME DATA ---------------- */
+
+const memeCategories = {
+  college: "College / Attendance",
+  study: "Studies / Exams",
+  homework: "Homework / Assignments",
+  late: "Late / Excuses",
+  friends: "Friends",
+  relationship: "Relationship",
+  office: "Office",
+  reply: "Messages / Ignoring",
+  chores: "Family / Chores",
+  general: "Universal"
+};
+
+let selectedFiles = [];
+let currentExcuse = null;
+let currentMemes = [];
+let intensity = "normal";
+
+const $ = id => document.getElementById(id);
+
+/* ---------------- EXCUSE COLLECTION ---------------- */
+
+/* Each excuse has short, manually written versions. */
+
+const excuses = {
+college: {
+  en: [
+    ["The Attendance Crisis", "My attendance and I are currently not on speaking terms."],
+    ["The Missing Student", "Present in spirit. Absent in reality."],
+    ["The Universal Problem", "Even Google Maps couldn't locate my motivation."]
+  ],
+  bn: [
+    ["Attendance-er Obostha", "Amar attendance ar amar moddhe ekhon jogajog nei."],
+    ["Missing Student", "Mon diye present chilam, body ta asheni."],
+    ["Motivation Kothay?", "Google Maps-o amar motivation khuje pelo na."]
+  ],
+  hi: [
+    ["Attendance Ka Kalesh", "Meri attendance aur meri dosti toot gayi hai."],
+    ["Missing Student", "Dil se present tha, body nahi aayi."],
+    ["Motivation Missing", "Google Maps bhi motivation nahi dhoondh paya."]
+  ]
+},
+
+study: {
+  en: [
+    ["Academic Breakup", "Me and studies are taking some personal space."],
+    ["The Study Mystery", "Books open. Brain unavailable."],
+    ["The Last-Minute Legend", "I work best under pressure. Unfortunately, pressure hasn't arrived."]
+  ],
+  bn: [
+    ["Porashonar Breakup", "Porashonar sathe amar temporary breakup."],
+    ["Brain Offline", "Boier pata khola, brain ta bondho."],
+    ["Last Minute Legend", "Pressure ele porbo. Pressure-o aschhe na."]
+  ],
+  hi: [
+    ["Padhai Ka Breakup", "Padhai se mera temporary breakup chal raha hai."],
+    ["Brain Offline", "Kitab khuli hai, dimaag nahi."],
+    ["Last Minute Legend", "Pressure aayega toh padhunga. Pressure bhi nahi aaya."]
+  ]
+},
+
+homework: {
+  en: [
+    ["The Assignment Multiverse", "My assignment exists. Just not in this universe."],
+    ["File Not Found", "The homework has entered witness protection."],
+    ["Creative Excuse", "I had the answer. The notebook disagreed."]
+  ],
+  bn: [
+    ["Assignment Multiverse", "Assignment ache, kintu ei universe-e nei."],
+    ["File Not Found", "Homework ta witness protection-e chole gechhe."],
+    ["Notebook-er Problem", "Answer jantam, notebook ta mante chayni."]
+  ],
+  hi: [
+    ["Assignment Multiverse", "Assignment hai, bas iss universe mein nahi."],
+    ["File Not Found", "Homework witness protection mein chala gaya."],
+    ["Notebook Ki Problem", "Answer pata tha, notebook ne saath nahi diya."]
+  ]
+},
+
+late: {
+  en: [
+    ["Time Travel Failed", "I was on time in a different timezone."],
+    ["The Alarm Incident", "The alarm rang. I chose peace."],
+    ["Traffic of Destiny", "Even destiny was running late today."]
+  ],
+  bn: [
+    ["Time Travel Failed", "Onno timezone-e ami thik somoye chilam."],
+    ["Alarm-er Obostha", "Alarm bejechhilo. Ami shanti beche niyechi."],
+    ["Destiny-o Late", "Aaj destiny-o late chhilo."]
+  ],
+  hi: [
+    ["Time Travel Failed", "Main doosre timezone mein time par tha."],
+    ["Alarm Ka Kissa", "Alarm baja tha. Maine shanti chuni."],
+    ["Kismat Bhi Late", "Aaj toh kismat bhi late thi."]
+  ]
+},
+
+friends: {
+  en: [
+    ["Social Battery Dead", "My social battery filed for retirement."],
+    ["The Disappearing Act", "I was busy doing absolutely nothing."],
+    ["Peace Over Plans", "Plans were made. My bed objected."]
+  ],
+  bn: [
+    ["Social Battery Dead", "Amar social battery retirement niye niyechhe."],
+    ["Gayeb Hoye Gelam", "Kichhu na korte korte byasto chilam."],
+    ["Plan vs Bed", "Plan chhilo, kintu bichhana apotti korechhe."]
+  ],
+  hi: [
+    ["Social Battery Dead", "Meri social battery retirement le chuki hai."],
+    ["Gayab Hone Ka Talent", "Main kuch na karne mein busy tha."],
+    ["Plan vs Bed", "Plan tha, lekin bed ne objection kar diya."]
+  ]
+},
+
+relationship: {
+  en: [
+    ["Emotional Damage", "My heart needs a software update."],
+    ["The Love Department", "Romance is currently under maintenance."],
+    ["Self Respect Mode", "I have officially entered airplane mode."]
+  ],
+  bn: [
+    ["Emotional Damage", "Amar moner software update dorkar."],
+    ["Love Department", "Prem ekhon maintenance-e ache."],
+    ["Airplane Mode", "Ami ekhon officially airplane mode-e."]
+  ],
+  hi: [
+    ["Emotional Damage", "Dil ko software update chahiye."],
+    ["Love Department", "Ishq abhi maintenance mein hai."],
+    ["Airplane Mode", "Main officially airplane mode mein hoon."]
+  ]
+},
+
+office: {
+  en: [
+    ["Corporate Survival", "My productivity is currently on unpaid leave."],
+    ["Meeting Mystery", "I was mentally in the meeting. That's progress."],
+    ["Professional Disappearance", "My laptop was working. I wasn't."]
+  ],
+  bn: [
+    ["Corporate Survival", "Amar productivity unpaid leave-e gechhe."],
+    ["Meeting Mystery", "Mon diye meeting-e chilam. Etai progress."],
+    ["Professional Gayeb", "Laptop kaj korchhilo, ami na."]
+  ],
+  hi: [
+    ["Corporate Survival", "Meri productivity unpaid leave par hai."],
+    ["Meeting Mystery", "Dimaag se meeting mein tha. Progress hai."],
+    ["Professional Gayab", "Laptop kaam kar raha tha, main nahi."]
+  ]
+},
+
+reply: {
+  en: [
+    ["Seen Zone Champion", "I saw it. My reply is still loading."],
+    ["Digital Silence", "My fingers and notifications are not cooperating."],
+    ["Reply.exe", "The reply crashed before opening."]
+  ],
+  bn: [
+    ["Seen Zone Champion", "Dekhechhi, reply ta ekhono loading-e."],
+    ["Digital Silence", "Notification ar angul-er moddhe bojhapora nei."],
+    ["Reply.exe", "Reply ta open howar agei crash korechhe."]
+  ],
+  hi: [
+    ["Seen Zone Champion", "Dekh liya tha, reply abhi loading mein hai."],
+    ["Digital Silence", "Notifications aur ungliyon mein understanding nahi hai."],
+    ["Reply.exe", "Reply khulne se pehle hi crash ho gaya."]
+  ]
+},
+
+chores: {
+  en: [
+    ["Domestic Disaster", "The chores and I have agreed to disagree."],
+    ["Household Politics", "I was waiting for the perfect moment. It never came."],
+    ["Mission Postponed", "The mission has been postponed indefinitely."]
+  ],
+  bn: [
+    ["Domestic Disaster", "Kaj ar amar moddhe moter mil nei."],
+    ["Perfect Moment", "Thik somoyer opekkha korchhilam. Somoy asheni."],
+    ["Mission Postponed", "Mission ta apatoto bondho."]
+  ],
+  hi: [
+    ["Domestic Disaster", "Kaam aur meri soch match nahi kar rahi."],
+    ["Perfect Moment", "Sahi waqt ka intezaar tha. Woh aaya hi nahi."],
+    ["Mission Postponed", "Mission filhaal postpone ho gaya."]
+  ]
+}
+};
+
+const intensityExtras = {
+  normal: {
+    en: "",
+    bn: "",
+    hi: ""
+  },
+  dramatic: {
+    en: " This is a matter of great personal tragedy.",
+    bn: " Eta amar jiboner ek boro tragedy.",
+    hi: " Yeh meri zindagi ki bahut badi tragedy hai."
+  },
+  absurd: {
+    en: " The universe is personally responsible.",
+    bn: " Ei shob universe-er dosh.",
+    hi: " Is sabke peeche universe ka haath hai."
+  },
+  insane: {
+    en: " NASA has been informed.",
+    bn: " NASA-keo janano hoyechhe.",
+    hi: " NASA ko bhi inform kar diya hai."
+  }
+};
+
+/* ---------------- UI INTERACTIONS ---------------- */
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+
+    $("generator").classList.toggle("hidden", button.dataset.tab !== "generator");
+    $("vault").classList.toggle("hidden", button.dataset.tab !== "vault");
+
+    if (button.dataset.tab === "vault") renderMemes();
+  });
+});
+
+document.querySelectorAll(".intensity button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".intensity button")
+      .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+    intensity = button.dataset.level;
+  });
+});
+
+/* ---------------- GENERATE EXCUSE ---------------- */
+
+function getRandom(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+function generateExcuse(makeWorse = false) {
+  const situation = $("situation").value;
+  const language = $("language").value;
+
+  const options = excuses[situation][language];
+  const selected = getRandom(options);
+
+  let line = selected[1];
+
+  if (makeWorse) {
+    const extras = intensityExtras[intensity][language];
+    line += extras;
+  }
+
+  currentExcuse = {
+    title: selected[0],
+    line,
+    language,
+    situation
+  };
+
+  $("excuse-title").textContent = selected[0];
+  $("excuse-text").textContent = line;
+
+  $("result").style.display = "block";
+
+  $("result").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+  matchMeme(situation);
+}
+
+$("generate").addEventListener("click", () => generateExcuse());
+
+$("worse").addEventListener("click", () => generateExcuse(true));
+
+/* ---------------- MATCH MEME ---------------- */
+
+async function matchMeme(situation) {
+  const allMemes = await getAllMemes();
+
+  const matched = allMemes.filter(m =>
+    m.category === situation || m.category === "general"
+  );
+
+  currentMemes = matched;
+
+  if (!matched.length) {
+    $("result-meme").classList.add("hidden");
+    $("meme-match-status").textContent = "No matching meme yet";
+    return;
+  }
+
+  $("result-meme").classList.remove("hidden");
+  showRandomMeme();
+}
+
+function showRandomMeme() {
+  if (!currentMemes.length) return;
+
+  const meme = getRandom(currentMemes);
+  const url = URL.createObjectURL(meme.image);
+
+  const image = $("meme-image");
+  if (image.dataset.url) URL.revokeObjectURL(image.dataset.url);
+
+  image.src = url;
+  image.dataset.url = url;
+
+  $("meme-name").textContent = meme.name || "Official Reaction";
+  $("meme-match-status").textContent = "✓ MATCH FOUND";
+}
+
+$("another").addEventListener("click", showRandomMeme);
+
+/* ---------------- COPY ---------------- */
+
+$("copy").addEventListener("click", async () => {
+  if (!currentExcuse) return;
+
+  try {
+    await navigator.clipboard.writeText(
+      currentExcuse.title + "\n" + currentExcuse.line
+    );
+
+    $("copy").textContent = "✓ COPIED!";
+    setTimeout(() => $("copy").textContent = "📋 Copy Excuse", 1500);
+  } catch {
+    alert("Clipboard access failed. Please copy the excuse manually.");
+  }
+});
+
+/* ---------------- UPLOAD MEMES ---------------- */
+
+$("meme-files").addEventListener("change", event => {
+  selectedFiles = Array.from(event.target.files);
+
+  $("preview").innerHTML = "";
+
+  selectedFiles.forEach(file => {
+    if (!file.type.startsWith("image/")) return;
+
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    $("preview").appendChild(img);
+  });
+
+  $("upload-status").textContent =
+    selectedFiles.length + " file(s) selected.";
+});
+
+$("save-memes").addEventListener("click", async () => {
+  if (!selectedFiles.length) {
+    alert("Please select at least one meme!");
+    return;
+  }
+
+  const category = $("meme-category").value;
+  const name = $("meme-name-input").value.trim();
+
+  let saved = 0;
+
+  for (const file of selectedFiles) {
+    if (!file.type.startsWith("image/")) continue;
+
+    await addMeme({
+      name: name || file.name.replace(/\.[^.]+$/, ""),
+      category,
+      image: file,
+      uploadedAt: Date.now()
+    });
+
+    saved++;
+  }
+
+  selectedFiles = [];
+  $("meme-files").value = "";
+  $("preview").innerHTML = "";
+  $("meme-name-input").value = "";
+  $("upload-status").textContent = saved + " meme(s) added successfully!";
+
+  renderMemes();
+});
+
+/* ---------------- MEME GALLERY ---------------- */
+
+async function renderMemes() {
+  const memes = await getAllMemes();
+
+  $("meme-count").textContent = memes.length + " memes";
+  $("meme-grid").innerHTML = "";
+
+  if (!memes.length) {
+    $("meme-grid").innerHTML =
+      '<div class="empty">Your meme vault is empty. Upload some chaos!</div>';
+    return;
+  }
+
+  memes.forEach(meme => {
+    const card = document.createElement("div");
+    card.className = "meme-card";
+
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(meme.image);
+    img.alt = meme.name;
+
+    const info = document.createElement("div");
+    info.className = "meme-info";
+
+    const title = document.createElement("strong");
+    title.textContent = meme.name;
+
+    const category = document.createElement("small");
+    category.textContent = memeCategories[meme.category] || meme.category;
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "Delete";
+
+    del.addEventListener("click", async () => {
+      if (!confirm("Delete this meme permanently?")) return;
+      await removeMeme(meme.id);
+      renderMemes();
+    });
+
+    info.append(title, category, del);
+    card.append(img, info);
+    $("meme-grid").appendChild(card);
+  });
+}
+
+/* ---------------- INITIALIZE ---------------- */
+
+async function init() {
+  try {
+    await openDB();
+    await renderMemes();
+  } catch (error) {
+    console.error(error);
+    alert("Meme Vault could not be opened in this browser.");
+  }
+}
+
+init();
+</script>
+
+</body>
+</html>
